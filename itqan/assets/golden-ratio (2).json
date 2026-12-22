@@ -1,0 +1,14 @@
+{
+  "ratio": 1.618,
+  "source": "قرار المالك، ٢٢ ديسمبر ٢٠٢٦: كل حاجة بتمشي بالنسبة الذهبية",
+  "derivation": {
+    "caption_panel_px": "H / R^3",
+    "caption_font_px": "caption_panel_px / R^3",
+    "label_font_px": "caption_font_px / R",
+    "safe_margin_px": "W / R^4",
+    "mark_px": "min(240, W / R^3)",
+    "gradient_px": "caption_panel_px"
+  },
+  "note": "R = 1.618. الأرقام بتتحسب من مقاس الفريم، والفحص بيرفض أي إعداد مش مطابق."
+}
+
