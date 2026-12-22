@@ -1,0 +1,106 @@
+{
+  "brand": "إتقان",
+  "version": "8.2.2",
+  "note": "مصدر الألوان والكلمات الممنوعة والصوت المعتمد الوحيد. أي قيمة برة هذا الملف مرفوضة.",
+  "palette": {
+    "ivory": {
+      "hex": "#F4ECDA",
+      "role": "خلفية كل سطح"
+    },
+    "navy": {
+      "hex": "#1B2B4B",
+      "role": "كل النص، والعناوين، والخلفية الداكنة عند الضرورة"
+    },
+    "gold": {
+      "hex": "#BE9536",
+      "role": "الشعار والخطوط والأكسنت الواحد — مش لون نص"
+    },
+    "sand": {
+      "hex": "#E4D8C0",
+      "role": "فواصل وخلفيات ثانوية محايدة"
+    },
+    "charcoal": {
+      "hex": "#2B3A47",
+      "role": "نص ثانوي في الواجهات فقط"
+    }
+  },
+  "allowed_neutrals": [
+    "#FFFFFF"
+  ],
+  "banned": {
+    "colors": [
+      "#000000",
+      "#0B0B0C",
+      "#0E0E0D",
+      "#111111",
+      "#1C1C1C",
+      "#333333"
+    ],
+    "color_names": [
+      "أحمر",
+      "red",
+      "brown",
+      "بني"
+    ],
+    "terms": [
+      "كوف"
+    ],
+    "public_surfaces": [
+      "أسماء مدن",
+      "أرقام تليفونات",
+      "أرقام واتساب مكتوبة"
+    ],
+    "claims": [
+      "ضمان",
+      "مدة تنفيذ موعودة",
+      "عدد عملاء",
+      "سنين خبرة",
+      "عرض مجاني",
+      "ادعاء تفوق"
+    ]
+  },
+  "voice": {
+    "name": "Algieba",
+    "tone_hz": [
+      100,
+      130
+    ],
+    "rule": "الصوت المعتمد Algieba بنبرة ١٠٠–١٣٠ هرتز. أي صوت أو نبرة برة المدى = وقف."
+  },
+  "logo": {
+    "rule": "الشعار ذهبي على عاجي — ده الأساس. الكحلي خلفية عند الضرورة، والذهبي أو العاجي على الكحلي مقبول. الممنوع: الذهبي كنص على العاجي (تباين 2.37:1) — الشعار والأكسنت مسموحين.",
+    "min_contrast": 4.5,
+    "primary": "gold on ivory",
+    "fallback": "navy background when needed; gold or ivory ink on navy",
+    "never": "gold as a text colour on ivory (2.37:1)"
+  },
+  "type": {
+    "arabic_primary": "Noto Kufi Arabic Bold",
+    "arabic_fallback": [
+      "Noto Sans Arabic Bold"
+    ],
+    "bundled_primary": "assets/fonts/NotoKufiArabic-Bold.ttf",
+    "bundled_fallback": "assets/fonts/NotoSansArabic-Bold.ttf",
+    "base_size_px": 16,
+    "line_height": 1.5,
+    "scale_px": [
+      14,
+      16,
+      18,
+      24,
+      32,
+      44
+    ]
+  },
+  "contrast_reference": {
+    "navy_on_ivory": 11.95,
+    "gold_on_ivory": 2.37,
+    "gold_on_navy": 5.05,
+    "charcoal_on_ivory": 9.93
+  },
+  "superseded_hex": [
+    "#F6F0E3",
+    "#C8A45C",
+    "#122C46"
+  ]
+}
