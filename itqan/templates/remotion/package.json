@@ -1,0 +1,20 @@
+{
+  "name": "itqan-film",
+  "private": true,
+  "version": "8.2.2",
+  "scripts": {
+    "render": "remotion render src/index.tsx ITQANFilm out/final.mp4",
+    "bundle": "remotion bundle src/index.tsx"
+  },
+  "dependencies": {
+    "remotion": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/react": "^18.2.0"
+  }
+}
+
