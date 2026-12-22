@@ -1,0 +1,93 @@
+{
+  "composition": "ITQANFilm",
+  "background": "light",
+  "variants": {
+    "portrait": {
+      "width": 1080,
+      "height": 1920
+    },
+    "landscape": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "render": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "codec": "h264",
+    "crf_master": 20,
+    "audio_bitrate": "320k",
+    "sample_rate": 48000
+  },
+  "palette": {
+    "ivory": "#F4ECDA",
+    "navy": "#1B2B4B",
+    "gold": "#BE9536",
+    "sand": "#E4D8C0",
+    "charcoal": "#2B3A47"
+  },
+  "type": {
+    "font": "NotoKufiArabic-Bold.ttf",
+    "family": "ItqanArabic",
+    "layout_cap_px": 104,
+    "safe_width_px": 900
+  },
+  "gates": {
+    "freeze_max_s": 0.12,
+    "freeze_noise": "0.001",
+    "end_card_max_s": 1.4,
+    "last_scene_max_ratio": 0.25,
+    "text_min_ratio_h": 0.0344,
+    "duration_min_s": null,
+    "duration_max_s": null,
+    "freeze_max_ratio": 0.25,
+    "audio_bitrate_min_kbps": 245
+  },
+  "audio": {
+    "lufs": -16,
+    "lufs_landscape": -15,
+    "true_peak_max": -1,
+    "true_peak_max_landscape": -1.5,
+    "music_required": true,
+    "bitrate_kbps": 320,
+    "bitrate_min_kbps": 245,
+    "never_reduce_for_size": true,
+    "tone_max_jump_semitones": 7
+  },
+  "rules": {
+    "text_colour": "#1B2B4B",
+    "gold": "شعار وخطوط وأكسنت واحد — ممنوع نص ذهبي",
+    "no": [
+      "صناديق",
+      "براويز",
+      "ستايكرات",
+      "دواير",
+      "علامة ✗",
+      "أسهم",
+      "أسود",
+      "بني",
+      "أحمر"
+    ],
+    "accent_per_film": 1,
+    "no_faces_or_hands": true,
+    "no_unlicensed_assets": true,
+    "plate_full_frame": true,
+    "caption_full_sentence": true,
+    "octagon_pulses_with_speech": true
+  },
+  "approved_mark_path": "public/octagon-240.png",
+  "approved_mark_sha256": "1a5d1d3e8cb36396f3e714f09ff25a39d4bf979dd0a01de259f01a8601bfef3a",
+  "cover_lockup_path": "public/lockup-hero-horizontal-ivory-v1.4.png",
+  "cover_lockup_sha256": "0bd4cbb03ff1fc52565e53bcf638084fe71cdb7fb1e457358d8a0fe6cac1f5c4",
+  "deliver_cover": false,
+  "golden_ratio": 1.618,
+  "layout": {
+    "caption_panel_px": 453,
+    "caption_font_px": 107,
+    "label_font_px": 66,
+    "safe_margin_px": 158,
+    "mark_px": 240,
+    "gradient_px": 453
+  }
+}
