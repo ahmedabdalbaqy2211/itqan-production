@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itqan/schemas/asset-register.schema.json",
+  "title": "Asset register",
+  "type": "object",
+  "required": [
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "path",
+          "type",
+          "source",
+          "rights_holder",
+          "license",
+          "is_itqan_project_work",
+          "watermark",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^A[0-9]+$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "image",
+              "video",
+              "audio",
+              "font",
+              "logo",
+              "graphic",
+              "licensed_stock"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "brand_asset": {
+            "type": "boolean"
+          },
+          "brand_asset_name": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "byte_size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "rights_holder": {
+            "type": "string",
+            "minLength": 1
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "permission_evidence": {
+            "type": "string"
+          },
+          "is_itqan_project_work": {
+            "type": "boolean"
+          },
+          "watermark": {
+            "type": "boolean"
+          },
+          "people_or_sensitive_data": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "cleared",
+              "blocked",
+              "paused"
+            ],
+            "description": "paused = نوع متوقف بقرار المالك (الستوك المرخّص)؛ ممنوع استخدامه لحد قرار صريح"
+          }
+        }
+      }
+    }
+  }
+}
