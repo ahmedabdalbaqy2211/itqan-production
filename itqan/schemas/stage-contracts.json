@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itqan/schemas/stage-contracts.json",
+  "title": "عقود المراحل — تسع مراحل، تسعة أدوار، بوابة بين كل مرحلة واللي بعدها",
+  "description": "العقد الوحيد اللي الحكم بيقراه: كل دور بيدخل إيه، بيطلع إيه، نوع المخرج، والبوابة اللي لازم تعدي قبل ما الدور اللي بعده يبدأ.",
+  "package_version": "9.0.0",
+  "updated": "2026-12-23",
+  "judge": {
+    "role": "الحكم",
+    "script": "scripts/judge.py",
+    "rule": "الحكم بيقرا المخرج ويحكم PASS أو FAIL. أي شك أو ملف ناقص أو قيمة مش مفهومة = FAIL. الحكم مابيصلّحش ومابيكتبش في مخرج أي دور — بيكتب حكمه في judge-verdicts.jsonl بس.",
+    "separation": "الدور اللي بينفّذ مايقدرش يحكم على نفسه: لو --actor نفس دور المرحلة، الحكم بيرفض.",
+    "approval_rule": "اعتماد المالك مطلوب في مرحلتين بس: الستوري بورد قبل الرندر، والملف النهائي قبل النشر. باقي المراحل بواباتها آلية. المالك بيوافق في الكلام، والمساعد هو اللي بيكتب سطر الاعتماد في approvals.json بتاريخه وبنص اللي اتعتمد واسم اللي سجّله.",
+    "claims_rule": "كل سطر في السكريبت فيه رقم لازم يكون متغطي بادعاء في claims.json، وكل ادعاء لازم مصدره يتحل. المصدر اللي مش بيتحل = FAIL، زي أي مخرج ناقص."
+  },
+  "artifact_types": {
+    "markdown": "ملف .md فيه أقسام إلزامية، والنص مش فاضي",
+    "json": "ملف .json بيتقرا، وفيه المفاتيح الإلزامية",
+    "media": "ملف وسائط موجود وحجمه أكبر من صفر، وبيتقاس بـffprobe لو متاح",
+    "dir": "مجلد موجود وفيه ملف واحد على الأقل"
+  },
+  "stages": [
+    {
+      "id": "01-research",
+      "stage": "بحث",
+      "role": "researcher",
+      "role_ar": "الباحث",
+      "inputs": [
+        {
+          "artifact": "brief.md",
+          "type": "markdown",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "RESEARCH.md",
+          "type": "markdown",
+          "required": true,
+          "must_contain": [
+            "مصدر",
+            "تاريخ"
+          ]
+        }
+      ],
+      "gate": {
+        "id": "J-RESEARCH",
+        "check": "judge",
+        "command": "python3 scripts/judge.py --stage 01-research --project <job>"
+      },
+      "approval": "none",
+      "hands_off_to": "02-hook",
+      "why": "كل معلومة فنية بمصدر وتاريخ. مفيش رقم من غير مصدر.",
+      "mission": "تجميع الأدلة اللي الفيلم هيقف عليها، كل معلومة بمصدرها وتاريخها"
+    },
+    {
+      "id": "02-hook",
+      "stage": "هوك",
+      "role": "creative-director",
+      "role_ar": "المخرج الإبداعي",
+      "inputs": [
+        {
+          "artifact": "RESEARCH.md",
+          "type": "markdown",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "hook.md",
+          "type": "markdown",
+          "required": true,
+          "must_contain": [
+            "الهوك",
+            "بديل"
+          ]
+        }
+      ],
+      "gate": {
+        "id": "J-HOOK",
+        "check": "judge",
+        "command": "python3 scripts/judge.py --stage 02-hook --project <job>"
+      },
+      "approval": "none",
+      "hands_off_to": "03-script",
+      "why": "هوك واحد وبديلين، ومشكلة حقيقية بلا تعداد ولا وعد زمني.",
+      "mission": "اختيار المشكلة الحقيقية اللي الفيلم يبدأ بيها، بهوك واحد وبديلين"
+    },
+    {
+      "id": "03-script",
+      "stage": "سكريبت",
+      "role": "scriptwriter",
+      "role_ar": "الكاتب",
+      "inputs": [
+        {
+          "artifact": "hook.md",
+          "type": "markdown",
+          "required": true
+        },
+        {
+          "artifact": "RESEARCH.md",
+          "type": "markdown",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "script.md",
+          "type": "markdown",
+          "required": true
+        },
+        {
+          "artifact": "fact-check.md",
+          "type": "markdown",
+          "required": true,
+          "must_contain": [
+            "مصدر"
+          ]
+        },
+        {
+          "artifact": "claims.json",
+          "type": "claims",
+          "required": true,
+          "schema": "schemas/claims.schema.json"
+        }
+      ],
+      "gate": {
+        "id": "J-SCRIPT",
+        "check": "judge",
+        "command": "python3 scripts/judge.py --stage 03-script --project <job>"
+      },
+      "approval": "none",
+      "hands_off_to": "04-storyboard",
+      "why": "كل رقم في السكريبت ليه سطر في claims.json، ومصدره بيتحل فعليًا: ملف باقتباسه، أو لينك بتاريخ قراءته، أو كلام المالك مسجّل.",
+      "mission": "كتابة الفيلم بالمصري مع فحص كل رقم وربطه بمصدره"
+    },
+    {
+      "id": "04-storyboard",
+      "stage": "ستوري بورد",
+      "role": "storyboard-artist",
+      "role_ar": "مخطط اللقطات",
+      "inputs": [
+        {
+          "artifact": "script.md",
+          "type": "markdown",
+          "required": true
+        },
+        {
+          "artifact": "fact-check.md",
+          "type": "markdown",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "storyboard.json",
+          "type": "json",
+          "required": true,
+          "schema": "schemas/storyboard.schema.json"
+        },
+        {
+          "artifact": "storyboard.md",
+          "type": "markdown",
+          "required": true
+        }
+      ],
+      "gate": {
+        "id": "J-STORYBOARD",
+        "check": "storyboard",
+        "command": "python3 scripts/storyboard_check.py <job> --require-approval"
+      },
+      "approval": "owner",
+      "hands_off_to": "05-motion",
+      "why": "الستوري بورد بيتعرض لوحده ويترفض لوحده، قبل أي رندر. الرندر مابيبدأش قبل اعتماد المالك.",
+      "mission": "تحويل السكريبت للقطات: كل لقطة موضوعها وكابشنها ولوحتها وحركتها"
+    },
+    {
+      "id": "05-motion",
+      "stage": "حركة",
+      "role": "motion-producer",
+      "role_ar": "منفّذ الموشن",
+      "inputs": [
+        {
+          "artifact": "storyboard.json",
+          "type": "json",
+          "required": true
+        },
+        {
+          "artifact": "shot-plan.json",
+          "type": "json",
+          "required": true,
+          "schema": "schemas/shot-plan.schema.json"
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "remotion/config.json",
+          "type": "json",
+          "required": true
+        },
+        {
+          "artifact": "remotion/src/timeline.json",
+          "type": "json",
+          "required": true,
+          "schema": "schemas/shot-plan.schema.json"
+        }
+      ],
+      "gate": {
+        "id": "J-MOTION",
+        "check": "judge",
+        "command": "python3 scripts/judge.py --stage 05-motion --project <job>"
+      },
+      "approval": "none",
+      "hands_off_to": "06-audio",
+      "why": "التايم لاين لازم يطابق shot-plan: نفس عدد اللقطات، ونفس المدة.",
+      "mission": "بناء تايم لاين مطابق للستوري بورد المعتمد"
+    },
+    {
+      "id": "06-audio",
+      "stage": "صوت",
+      "role": "audio-designer",
+      "role_ar": "مسؤول الصوت",
+      "inputs": [
+        {
+          "artifact": "script.md",
+          "type": "markdown",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "vo/voiceover.wav",
+          "type": "media",
+          "required": true
+        },
+        {
+          "artifact": "audio/music.wav",
+          "type": "media",
+          "required": true
+        },
+        {
+          "artifact": "audio/music-license.md",
+          "type": "markdown",
+          "required": true,
+          "must_contain": [
+            "ترخيص"
+          ]
+        }
+      ],
+      "gate": {
+        "id": "J-AUDIO",
+        "check": "judge",
+        "command": "python3 scripts/judge.py --stage 06-audio --project <job>"
+      },
+      "approval": "none",
+      "hands_off_to": "07-render",
+      "why": "الصوت مصدره إتقان (قاعدة ١١). التعليق نضيف لوحده، والموسيقى بترخيص مكتوب.",
+      "mission": "تسليم الصوت المعتمد نضيف لوحده وموسيقى مرخّصة"
+    },
+    {
+      "id": "07-render",
+      "stage": "رندر",
+      "role": "render-operator",
+      "role_ar": "مشغّل الرندر",
+      "inputs": [
+        {
+          "artifact": "remotion/src/timeline.json",
+          "type": "json",
+          "required": true
+        },
+        {
+          "artifact": "audio/music.wav",
+          "type": "media",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "out/final.mp4",
+          "type": "media",
+          "required": true
+        }
+      ],
+      "gate": {
+        "id": "J-RENDER",
+        "check": "judge",
+        "command": "python3 scripts/judge.py --stage 07-render --project <job>"
+      },
+      "approval": "none",
+      "hands_off_to": "08-qa",
+      "why": "الملف بيفك، والصورة بتتحرك، والصوت مش ساكت. البوابات المقاسة بعد كده في gates.py.",
+      "mission": "إخراج ملف نهائي بيفك، صورته بتتحرك، وصوته مش ساكت"
+    },
+    {
+      "id": "08-qa",
+      "stage": "فحص",
+      "role": "qa-reviewer",
+      "role_ar": "مدقّق الجودة",
+      "inputs": [
+        {
+          "artifact": "out/final.mp4",
+          "type": "media",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "quality-report.json",
+          "type": "json",
+          "required": true,
+          "schema": "schemas/qa-report.schema.json"
+        },
+        {
+          "artifact": "QA.md",
+          "type": "markdown",
+          "required": true
+        }
+      ],
+      "gate": {
+        "id": "J-QA",
+        "check": "judge",
+        "command": "python3 scripts/judge.py --stage 08-qa --project <job>"
+      },
+      "approval": "none",
+      "hands_off_to": "09-publish",
+      "why": "المدقّق مابيعدّلش بنفسه ومابيوافقش على نفسه: التقرير بيطلع، والمالك بيوافق على التسليم.",
+      "mission": "قياس الملف النهائي بعين وأذن ورقم، وتقرير فشل مكتوب"
+    },
+    {
+      "id": "09-publish",
+      "stage": "نشر",
+      "role": "publisher",
+      "role_ar": "مسؤول النشر",
+      "inputs": [
+        {
+          "artifact": "quality-report.json",
+          "type": "json",
+          "required": true
+        },
+        {
+          "artifact": "delivery/final.mp4",
+          "type": "media",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "platform-packs",
+          "type": "dir",
+          "required": true
+        },
+        {
+          "artifact": "publish-ledger.jsonl",
+          "type": "ledger",
+          "required": true
+        }
+      ],
+      "gate": {
+        "id": "J-PUBLISH",
+        "check": "judge",
+        "command": "python3 scripts/judge.py --stage 09-publish --project <job>"
+      },
+      "approval": "owner",
+      "hands_off_to": null,
+      "why": "النشر بأمر صريح منفصل، وبعده سطر في السجل: إيه اللي طلع، فين، إمتى، وإيه اللي يتفحص بعده.",
+      "mission": "تجهيز حزم المنصات والنشر بأمر صريح، وكتابة سطر السجل بعده"
+    }
+  ]
+}

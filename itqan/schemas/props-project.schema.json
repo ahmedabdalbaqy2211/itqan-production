@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itqan/schemas/props-project.schema.json",
+  "title": "Props project (مدخل build_props)",
+  "description": "الشكل اللي scripts/video/build_props.py بيقراه عشان يطلّع timeline.json",
+  "type": "object",
+  "required": ["sentences", "shots"],
+  "additionalProperties": false,
+  "properties": {
+    "fps": {"type": "integer", "minimum": 1},
+    "hook_seconds": {"type": "number", "minimum": 0},
+    "tail_seconds": {"type": "number", "minimum": 0},
+    "sentences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "segments", "words"],
+        "additionalProperties": false,
+        "properties": {
+          "text": {"type": "string", "minLength": 1},
+          "segments": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+          "words": {"type": "array", "items": {"type": "string"}},
+          "claim": {"type": "boolean"},
+          "source": {"type": "string"}
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["img"],
+        "additionalProperties": false,
+        "properties": {
+          "img": {"type": "string"},
+          "sentence": {"type": ["integer", "null"]},
+          "from": {"type": "number"},
+          "to": {"type": "number"},
+          "z": {"type": "array", "items": {"type": "number"}},
+          "xy": {"type": "array", "items": {"type": "number"}},
+          "eyebrow": {"type": "string"},
+          "subject": {"type": "string"}
+        }
+      }
+    },
+    "hook_words": {"type": "array"}
+  }
+}
+

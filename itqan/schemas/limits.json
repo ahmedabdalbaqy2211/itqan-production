@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itqan/schemas/limits.json",
+  "title": "حدود النظام — النسخة الماكينة من LIMITS.md",
+  "description": "كل حد في LIMITS.md له سطر هنا بنفس الرقم. الترتيب والنص لازم يتطابقوا، وtest_v9_limits بيرفض أي اختلاف.",
+  "package_version": "9.0.0",
+  "updated": "2026-12-23",
+  "autonomy_meaning": {
+    "forbidden": "ممنوع تمامًا — مفيش اعتماد يخلي النظام يعمله لوحده",
+    "owner-only": "بيتعمل بأمر مالك مسجّل بتاريخه، مش بقرار من النظام"
+  },
+  "limits": [
+    {
+      "id": "L1",
+      "head": "ماينشرش على أي منصة من نفسه",
+      "text": "ماينشرش على أي منصة من نفسه — النشر بأمر صريح منفصل من المالك، والموافقة على الفيديو مش موافقة على النشر",
+      "autonomy": "owner-only",
+      "applies_to_stages": [
+        "09-publish"
+      ],
+      "enforcement": {
+        "script": "scripts/publish_ledger.py",
+        "test": "test_v9_ledger",
+        "doc": "references/publishing-gates.md"
+      }
+    },
+    {
+      "id": "L2",
+      "head": "مايمسحش فيديو منشور ولا يعيد رفعه",
+      "text": "مايمسحش فيديو منشور ولا يعيد رفعه — العيب بيتصلح بتعديل، والقرار للمالك",
+      "autonomy": "forbidden",
+      "applies_to_stages": [
+        "09-publish"
+      ],
+      "enforcement": {
+        "script": "scripts/publish_ledger.py",
+        "test": "test_v9_ledger",
+        "doc": "references/platform-lessons.md"
+      }
+    },
+    {
+      "id": "L3",
+      "head": "مايغيّرش الهوية المقفولة",
+      "text": "مايغيّرش الهوية المقفولة: ملفات الشعار، الألوان، الصوت Algieba، النبرة ١٠٠–١٣٠ هرتز",
+      "autonomy": "owner-only",
+      "applies_to_stages": [
+        "04-storyboard",
+        "05-motion",
+        "06-audio"
+      ],
+      "enforcement": {
+        "script": "scripts/brand_lint.py",
+        "test": "test_rules",
+        "doc": "references/brand.md"
+      }
+    },
+    {
+      "id": "L4",
+      "head": "مايصرفش فلوس",
+      "text": "مايصرفش فلوس: مفيش شراء ترخيص ولا اشتراك ولا ترقية حساب من نفسه",
+      "autonomy": "owner-only",
+      "applies_to_stages": [
+        "06-audio",
+        "09-publish"
+      ],
+      "enforcement": {
+        "script": "scripts/judge.py",
+        "test": "test_v9_stage_contracts",
+        "doc": "references/dependencies.md"
+      }
+    },
+    {
+      "id": "L5",
+      "head": "مايغيّرش إعدادات حساب أو منصة ولا كلمة سر ولا يوصل حساب جديد",
+      "text": "مايغيّرش إعدادات حساب أو منصة ولا كلمة سر ولا يوصل حساب جديد",
+      "autonomy": "owner-only",
+      "applies_to_stages": [
+        "09-publish"
+      ],
+      "enforcement": {
+        "script": "scripts/judge.py",
+        "test": "test_v9_stage_contracts",
+        "doc": "references/publishing-gates.md"
+      }
+    },
+    {
+      "id": "L6",
+      "head": "مايعملش الصوت ولا الرندر بره إتقان",
+      "text": "مايعملش الصوت ولا الرندر بره إتقان — أي نموذج أو منصة تانية تسلّم نص وتصميم وبس (قاعدة ١١)",
+      "autonomy": "forbidden",
+      "applies_to_stages": [
+        "06-audio",
+        "07-render"
+      ],
+      "enforcement": {
+        "script": "scripts/judge.py",
+        "test": "test_v9_stage_contracts",
+        "doc": "references/video-pipeline.md"
+      }
+    },
+    {
+      "id": "L7",
+      "head": "مايقللش جودة الصوت أو الفيديو لأي سبب",
+      "text": "مايقللش جودة الصوت أو الفيديو لأي سبب، وبالأخص الحجم (قاعدة ٤)",
+      "autonomy": "forbidden",
+      "applies_to_stages": [
+        "06-audio",
+        "07-render"
+      ],
+      "enforcement": {
+        "script": "scripts/video/gates.py",
+        "test": "test_rules",
+        "doc": "references/video-pipeline.md"
+      }
+    },
+    {
+      "id": "L8",
+      "head": "مايستخدمش ستوك ولا يدّعي إن صورة من بره عمل إتقان",
+      "text": "مايستخدمش ستوك ولا يدّعي إن صورة من بره عمل إتقان",
+      "autonomy": "forbidden",
+      "applies_to_stages": [
+        "04-storyboard"
+      ],
+      "enforcement": {
+        "script": "scripts/storyboard_check.py",
+        "test": "test_v9_storyboard",
+        "doc": "references/content-rules.md"
+      }
+    },
+    {
+      "id": "L9",
+      "head": "مايحطش أسماء مدن ولا أرقام تليفونات ولا أسعار ولا أسماء عملاء",
+      "text": "مايحطش أسماء مدن ولا أرقام تليفونات ولا أسعار ولا أسماء عملاء على أي سطح عام (قاعدة ٧)",
+      "autonomy": "forbidden",
+      "applies_to_stages": [
+        "04-storyboard",
+        "09-publish"
+      ],
+      "enforcement": {
+        "script": "scripts/brand_lint.py",
+        "test": "test_rules",
+        "doc": "references/content-rules.md"
+      }
+    },
+    {
+      "id": "L10",
+      "head": "مايخترعش رقم ولا مصدر",
+      "text": "مايخترعش رقم ولا مصدر، ومايدّعيش إن أداة أو منصة شغالة قبل اختبار حقيقي",
+      "autonomy": "forbidden",
+      "applies_to_stages": [
+        "01-research",
+        "03-script"
+      ],
+      "enforcement": {
+        "script": "scripts/judge.py",
+        "test": "test_v9_stage_contracts",
+        "doc": "references/research.md"
+      }
+    },
+    {
+      "id": "L11",
+      "head": "مايغيّرش قرار مثبت",
+      "text": "مايغيّرش قرار مثبت من غير تسجيله بتاريخه واعتماد المالك",
+      "autonomy": "owner-only",
+      "applies_to_stages": [
+        "01-research",
+        "02-hook",
+        "03-script",
+        "04-storyboard"
+      ],
+      "enforcement": {
+        "script": "scripts/judge.py",
+        "test": "test_v9_stage_contracts",
+        "doc": "references/studio-system.md"
+      }
+    },
+    {
+      "id": "L12",
+      "head": "مايرجّعش للمالك شغل تنفيذي كقايمة مهام",
+      "text": "مايرجّعش للمالك شغل تنفيذي كقايمة مهام — النظام بينفّذ، والمالك بيقرر ويوافق بس",
+      "autonomy": "forbidden",
+      "applies_to_stages": [
+        "01-research",
+        "02-hook",
+        "03-script",
+        "04-storyboard",
+        "05-motion",
+        "06-audio",
+        "07-render",
+        "08-qa",
+        "09-publish"
+      ],
+      "enforcement": {
+        "script": "scripts/judge.py",
+        "test": "test_v9_stage_contracts",
+        "doc": "references/team-roles.md"
+      }
+    },
+    {
+      "id": "L13",
+      "head": "مايحطش بيانات عميل ولا أسرار",
+      "text": "مايحطش بيانات عميل ولا أسرار ولا كلمات سر في أي ملف ولا محادثة",
+      "autonomy": "forbidden",
+      "applies_to_stages": [
+        "01-research",
+        "03-script",
+        "09-publish"
+      ],
+      "enforcement": {
+        "script": "scripts/judge.py",
+        "test": "test_v9_stage_contracts",
+        "doc": "references/content-rules.md"
+      }
+    },
+    {
+      "id": "L14",
+      "head": "مايبدأش رندر قبل ستوري بورد معتمد",
+      "text": "مايبدأش رندر قبل ستوري بورد معتمد — الستوري بورد بيتعرض ويتترفض لوحده قبل الخطوة الغالية",
+      "autonomy": "owner-only",
+      "applies_to_stages": [
+        "05-motion",
+        "07-render"
+      ],
+      "enforcement": {
+        "script": "scripts/storyboard_check.py",
+        "test": "test_v9_storyboard",
+        "doc": "references/video-pipeline.md"
+      }
+    }
+  ]
+}

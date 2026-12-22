@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itqan/schemas/qa-report.schema.json",
+  "title": "QA report",
+  "type": "object",
+  "required": ["project_id", "file", "technical", "visual", "audio", "content", "assets", "result"],
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {"type": "string", "minLength": 1},
+    "file": {"type": "string", "minLength": 1},
+    "technical": {
+      "type": "object",
+      "required": ["decode_ok", "width", "height", "fps", "duration_seconds", "audio_present"],
+      "properties": {
+        "decode_ok": {"type": "boolean"},
+        "width": {"type": "integer", "minimum": 0},
+        "height": {"type": "integer", "minimum": 0},
+        "fps": {"type": "number", "minimum": 0},
+        "duration_seconds": {"type": "number", "minimum": 0},
+        "audio_present": {"type": "boolean"},
+        "video_codec": {"type": "string"},
+        "pixel_format": {"type": "string"},
+        "sample_rate": {"type": "integer"},
+        "audio_channels": {"type": "integer"}
+      }
+    },
+    "visual": {
+      "type": "object",
+      "required": ["contact_sheet_reviewed", "safe_zones_pass", "brand_pass", "no_unwanted_black_frames"],
+      "properties": {
+        "contact_sheet_reviewed": {"type": "boolean"},
+        "safe_zones_pass": {"type": "boolean"},
+        "brand_pass": {"type": "boolean"},
+        "no_unwanted_black_frames": {"type": "boolean"}
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["listened_full", "voice_profile_verified_by_listening", "music_license_verified", "music_approved", "sync_pass", "loudness_measured"],
+      "properties": {
+        "listened_full": {"type": "boolean"},
+        "voice_profile_verified_by_listening": {"type": "boolean"},
+        "music_license_verified": {"type": "boolean"},
+        "music_approved": {"type": "boolean"},
+        "sync_pass": {"type": "boolean"},
+        "loudness_measured": {"type": "boolean"},
+        "true_peak_dbtp": {"type": "number"},
+        "integrated_lufs": {"type": "number"}
+      }
+    },
+    "content": {
+      "type": "object",
+      "required": ["fact_check_pass", "language_pass", "captions_match_voice"],
+      "properties": {
+        "fact_check_pass": {"type": "boolean"},
+        "language_pass": {"type": "boolean"},
+        "captions_match_voice": {"type": "boolean"}
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": ["rights_cleared", "no_watermarks"],
+      "properties": {
+        "rights_cleared": {"type": "boolean"},
+        "no_watermarks": {"type": "boolean"}
+      }
+    },
+    "human_review": {
+      "type": "object",
+      "properties": {"reviewer": {"type": "string"}, "scope": {"type": "string"}}
+    },
+    "result": {"enum": ["not_run", "pass", "fail"]},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}
+

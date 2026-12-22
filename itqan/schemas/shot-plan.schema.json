@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itqan/schemas/shot-plan.schema.json",
+  "title": "Timeline (خطة اللقطات الفعلية)",
+  "description": "الشكل الوحيد اللي البوابات والقالب بيقرأوه: templates/remotion/src/timeline.json",
+  "type": "object",
+  "required": ["fps", "totalFrames", "shots"],
+  "additionalProperties": false,
+  "properties": {
+    "fps": {"type": "integer", "minimum": 1},
+    "totalFrames": {"type": "integer", "minimum": 1},
+    "end_card_seconds": {"type": "number", "minimum": 0,
+                         "description": "مطلوب لبوابة G3؛ غيابه = FAIL"},
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["img", "from", "to"],
+        "additionalProperties": false,
+        "properties": {
+          "img": {"type": "string", "minLength": 1},
+          "from": {"type": "integer", "minimum": 0},
+          "to": {"type": "integer", "minimum": 1},
+          "z": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "x": {"type": "number"},
+          "y": {"type": "number"},
+          "subject": {"type": "string", "description": "موضوع الفيلم اللي بيظهر في اللقطة"},
+          "caption": {"type": "string", "description": "جملة كاملة، ممنوع النقطتين والاستفهام",
+                      "pattern": "^[^:؛؟]*$"},
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "at", "line", "size"],
+              "additionalProperties": false,
+              "properties": {
+                "text": {"type": "string"},
+                "at": {"type": "integer", "minimum": 0},
+                "line": {"type": "integer", "minimum": 0},
+                "size": {"type": "integer", "minimum": 1}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

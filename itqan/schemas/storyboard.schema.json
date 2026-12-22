@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itqan/schemas/storyboard.schema.json",
+  "title": "الستوري بورد — المخرج اللي بيتعرض ويتترفض قبل الرندر",
+  "description": "ستوري بورد مش صورة حلوة: عقد بين الكاتب ومنفّذ الموشن. كل لقطة فيها موضوعها، جملة كابشن كاملة، لوحة من سجل الأصول، وحركة. وبيتعرض على المالك لوحده قبل أي رندر.",
+  "type": "object",
+  "required": ["project_id", "version", "derived_from", "film_subject", "total_seconds", "shots", "preview", "approved"],
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1, "description": "يزيد مع كل تعديل — المالك بيراجع رقم واحد"},
+    "derived_from": {"const": "shot-plan.json"},
+    "film_subject": {"type": "string", "minLength": 2, "description": "موضوع الفيلم اللي لازم يظهر في كل لقطة"},
+    "total_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["index", "seconds", "subject", "caption", "plate", "plate_source", "motion", "transition", "voiceover_line"],
+        "additionalProperties": false,
+        "properties": {
+          "index": {"type": "integer", "minimum": 1},
+          "seconds": {"type": "number", "exclusiveMinimum": 0},
+          "subject": {"type": "string", "minLength": 2, "description": "موضوع الفيلم في اللقطة دي، بكلامه"},
+          "caption": {"type": "string", "minLength": 8, "pattern": "^[^:؛؟]*$", "description": "جملة كاملة، مش كلمة كلمة، وبلا نقطتين أو استفهام"},
+          "plate": {"type": "string", "minLength": 1, "description": "مسار اللوحة جوه مجلد المشروع"},
+          "plate_source": {"enum": ["itqan", "designed"], "description": "الستوك مش موجود هنا خالص — L8"},
+          "motion": {"type": "string", "minLength": 1},
+          "transition": {"type": "string", "minLength": 1},
+          "voiceover_line": {"type": "string", "minLength": 1, "description": "السطر اللي بيتقال في اللقطة دي بالظبط"}
+        }
+      }
+    },
+    "preview": {
+      "type": "object",
+      "required": ["frames", "contact_sheet", "checked_by_eye"],
+      "additionalProperties": false,
+      "properties": {
+        "frames": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                   "description": "فريمات معاينة فعلية من التايم لاين — مش صور تصميم"},
+        "contact_sheet": {"type": ["string", "null"], "description": "مطلوب لو الفيلم أكتر من ٣ لقطات"},
+        "checked_by_eye": {"type": "boolean", "description": "حد بص على الفريمات بعينه، مش أداة قالت تمام"}
+      }
+    },
+    "approved": {
+      "type": "object",
+      "required": ["by", "at"],
+      "additionalProperties": false,
+      "properties": {
+        "by": {"enum": ["owner", null]},
+        "at": {"type": ["string", "null"], "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}"}
+      }
+    }
+  }
+}

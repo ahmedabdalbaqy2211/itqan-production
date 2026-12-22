@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itqan/schemas/publishing-pack.schema.json",
+  "title": "Publishing pack",
+  "type": "object",
+  "required": ["project_id", "platform", "media_file", "cover_file", "title", "caption", "final_video_approved", "publish_approved", "publish_status"],
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {"type": "string", "minLength": 1},
+    "platform": {"enum": ["instagram", "tiktok", "youtube", "facebook"]},
+    "media_file": {"type": "string", "minLength": 1},
+    "cover_file": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "caption": {"type": "string", "minLength": 1},
+    "hashtags": {"type": "array", "items": {"type": "string", "pattern": "^#\\S+$"}},
+    "schedule": {
+      "type": "object",
+      "properties": {
+        "date_time": {"type": ["string", "null"]},
+        "timezone": {"type": "string"},
+        "is_proposal": {"type": "boolean"}
+      }
+    },
+    "final_video_approved": {"type": "boolean"},
+    "publish_approved": {"type": "boolean"},
+    "publish_status": {"enum": ["draft", "ready_for_approval", "approved", "published", "blocked"]},
+    "platform_post_url": {"type": ["string", "null"]}
+  }
+}
+

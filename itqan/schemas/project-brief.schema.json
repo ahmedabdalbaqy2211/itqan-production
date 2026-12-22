@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itqan/schemas/project-brief.schema.json",
+  "title": "Project brief",
+  "type": "object",
+  "required": ["project_id", "idea", "objective", "audience", "content_type", "core_message", "approval_status"],
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {"type": "string", "minLength": 1},
+    "idea": {"type": "string", "minLength": 1},
+    "objective": {"enum": ["education", "trust", "awareness", "showcase", "sales", "other"]},
+    "audience": {"type": "string", "minLength": 1},
+    "platforms": {"type": "array", "items": {"enum": ["youtube_shorts", "tiktok", "facebook_reels", "instagram_reels"]}},
+    "content_type": {"enum": ["real_site", "graphic_reel", "technical_explainer", "project_showcase", "carousel", "other"]},
+    "duration_target_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "core_message": {"type": "string", "minLength": 1},
+    "cta": {"type": "string", "description": "كابشن أو صفحة فقط، ممنوع على الفيديو أو الأوترو"},
+    "technical_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "source", "verified"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1},
+          "accessed": {"type": "string", "format": "date"},
+          "verified": {"type": "boolean"}
+        }
+      }
+    },
+    "assets_available": {"type": "array", "items": {"type": "string"}},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "approval_status": {
+      "type": "object",
+      "required": ["idea", "script", "storyboard", "proof", "final", "publish"],
+      "additionalProperties": false,
+      "properties": {
+        "idea": {"$ref": "#/$defs/state"},
+        "script": {"$ref": "#/$defs/state"},
+        "storyboard": {"$ref": "#/$defs/state"},
+        "proof": {"$ref": "#/$defs/state"},
+        "final": {"$ref": "#/$defs/state"},
+        "publish": {"$ref": "#/$defs/state"}
+      }
+    }
+  },
+  "$defs": {
+    "state": {"enum": ["pending", "approved", "rejected"]}
+  }
+}
+
