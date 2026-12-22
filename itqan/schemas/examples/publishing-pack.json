@@ -1,0 +1,15 @@
+{
+  "project_id": "J06",
+  "platform": "tiktok",
+  "media_file": "delivery/final.mp4",
+  "cover_file": "delivery/platform-packs/cover.png",
+  "title": "اللون مش ذوق",
+  "caption": "اللون عُرف مصنّع مش قانون. اسأل عن كارت البيانات قبل ما تشتري.",
+  "hashtags": ["#تشطيبات_داخلية"],
+  "schedule": {"date_time": null, "timezone": "Africa/Cairo", "is_proposal": true},
+  "final_video_approved": true,
+  "publish_approved": false,
+  "publish_status": "ready_for_approval",
+  "platform_post_url": null
+}
+

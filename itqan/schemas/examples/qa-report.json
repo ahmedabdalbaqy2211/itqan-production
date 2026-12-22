@@ -1,0 +1,20 @@
+{
+  "project_id": "J06",
+  "file": "delivery/final.mp4",
+  "technical": {"decode_ok": true, "width": 1080, "height": 1920, "fps": 25,
+                "duration_seconds": 40.2, "audio_present": true,
+                "video_codec": "h264", "pixel_format": "yuv420p",
+                "sample_rate": 48000, "audio_channels": 1},
+  "visual": {"contact_sheet_reviewed": true, "safe_zones_pass": true,
+             "brand_pass": true, "no_unwanted_black_frames": true},
+  "audio": {"listened_full": true, "voice_profile_verified_by_listening": true,
+            "music_license_verified": true, "music_approved": true,
+            "sync_pass": true, "loudness_measured": true,
+            "true_peak_dbtp": -1.4, "integrated_lufs": -16.2},
+  "content": {"fact_check_pass": true, "language_pass": true, "captions_match_voice": true},
+  "assets": {"rights_cleared": true, "no_watermarks": true},
+  "human_review": {"reviewer": "owner", "scope": "full watch and listen"},
+  "result": "pass",
+  "limitations": ["لم يتم فحص كل إطار على حدة"]
+}
+

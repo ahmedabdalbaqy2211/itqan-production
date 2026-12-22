@@ -1,0 +1,20 @@
+{
+  "project_id": "J06",
+  "idea": "ليه لون اللوح بيحدد مكانه",
+  "objective": "education",
+  "audience": "أصحاب شقق جديدة",
+  "platforms": ["tiktok", "instagram_reels", "youtube_shorts"],
+  "content_type": "technical_explainer",
+  "duration_target_seconds": 40,
+  "core_message": "اللون عُرف مصنّع مش قانون، وكارت البيانات هو المرجع",
+  "cta": "اسأل عن كارت البيانات في الكابشن",
+  "technical_claims": [
+    {"claim": "تصنيف اللوح بيتغير بين المصانع", "source": "TDS المصنّع", "accessed": "2026-12-13", "verified": true}
+  ],
+  "assets_available": ["assets/working/lockup-hero-horizontal-gold.png"],
+  "constraints": ["مفيش وجوه", "مفيش أسعار على الشاشة"],
+  "assumptions": ["الجمهور بيفهم مصطلح كارت البيانات"],
+  "approval_status": {"idea": "approved", "script": "approved", "storyboard": "approved",
+                      "proof": "approved", "final": "pending", "publish": "pending"}
+}
+
