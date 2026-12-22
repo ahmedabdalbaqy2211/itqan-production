@@ -1,0 +1,24 @@
+{
+  "assets": [
+    {
+      "asset_id": "A001",
+      "path": "assets/logo/lockup-hero-horizontal-gold.png",
+      "type": "logo",
+      "source": "brand pack 1.3 (D-012)",
+      "source_url": "drive:11xeigEY4skh7UXm8K-pctXp-SWPbYuii",
+      "brand_asset": true,
+      "brand_asset_name": "lockup-hero-horizontal-gold.png",
+      "width": 950,
+      "height": 450,
+      "byte_size": 60453,
+      "sha256": "9fac62c6f978472e318bda08860462bfceef6390d7e9b7c6488145634999b780",
+      "rights_holder": "ITQAN",
+      "license": "proprietary",
+      "permission_evidence": "brand pack D-012",
+      "is_itqan_project_work": true,
+      "watermark": false,
+      "people_or_sensitive_data": false,
+      "status": "cleared"
+    }
+  ]
+}
